@@ -1,0 +1,23 @@
+{
+  "name": "bbs",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env ./bin/www"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "debug": "^4.4.3",
+    "ejs": "^7.0.2",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "http-errors": "^2.0.1",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "oracledb": "^6.10.0"
+  },
+  "description": "Bulletin board web application built with Express and Oracle Database",
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}

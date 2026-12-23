@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>회원가입</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f6f8fb;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: 560px;
+            margin: 70px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #111827;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eef2f7;
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            width: 130px;
+            background: #f9fafb;
+            color: #374151;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        input {
+            width: 95%;
+            padding: 11px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #111827;
+            font-weight: 500;
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #111827;
+            box-shadow: 0 0 0 0.2rem rgba(17, 24, 39, 0.08);
+        }
+
+        .notice {
+            margin-top: 18px;
+            padding: 16px 18px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+            line-height: 1.6;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            font-weight: 500;
+        }
+
+        .btn-area {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            background: #111827;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid #111827;
+            transition: 0.15s;
+        }
+
+        .btn:hover {
+            background: #374151;
+            border-color: #374151;
+        }
+
+        .btn-cancel {
+            background: #ffffff;
+            color: #111827;
+            border: 1px solid #111827;
+            margin-left: 8px;
+        }
+
+        .btn-cancel:hover {
+            background: #111827;
+            color: #ffffff;
+            border-color: #111827;
+        }
+
+        .login-area {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #eef2f7;
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .login-area a {
+            color: #111827;
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        .login-area a:hover {
+            color: #374151;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: calc(100% - 32px);
+                margin: 40px auto;
+                padding: 24px 20px;
+            }
+
+            td {
+                display: block;
+                width: 100%;
+            }
+
+            td:first-child {
+                width: 100%;
+                text-align: left;
+                border-bottom: none;
+                padding-bottom: 6px;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+
+            .btn-cancel {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <% if(code == 1) { %>
+        <script>
+            alert('이미 로그인되어 있습니다.');
+            window.setTimeout(function() {
+                location.href = '/bbs/';
+            }, 1000);
+        </script>
+    <% } %>
+
+    <div class="container">
+        <h2>회원가입</h2>
+
+        <div class="sub-title">
+            사용할 계정 정보를 입력하세요.
+        </div>
+
+        <form name="form1" action="/bbs/signupsave" method="post">
+            <table>
+                <tbody>
+                    <tr>
+                        <td>아이디</td>
+                        <td>
+                            <input type="text" name="id" maxlength="20" placeholder="아이디 입력">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>패스워드</td>
+                        <td>
+                            <input type="password" name="pw1" maxlength="20" placeholder="패스워드 입력">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>패스워드 확인</td>
+                        <td>
+                            <input type="password" name="pw2" maxlength="20" placeholder="패스워드 다시 입력">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>이름</td>
+                        <td>
+                            <input type="text" name="name" maxlength="20" placeholder="이름 입력">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>이메일</td>
+                        <td>
+                            <input type="email" name="email" maxlength="50" placeholder="이메일 입력">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="notice">
+                아이디, 패스워드, 이름은 필수 입력 항목입니다.<br>
+                입력한 비밀번호를 한 번 더 확인해 주세요.
+            </div>
+
+            <div class="btn-area">
+                <button type="submit" class="btn">회원가입</button>
+                <a href="/bbs/list" class="btn btn-cancel">취소</a>
+            </div>
+        </form>
+
+        <div class="login-area">
+            이미 계정이 있나요?
+            <a href="/bbs/login">로그인</a>
+        </div>
+    </div>
+
+</body>
+</html>

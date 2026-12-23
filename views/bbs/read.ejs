@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>글읽기</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f6f8fb;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .app {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 28px 24px 60px;
+        }
+
+        .topbar {
+            height: 70px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #111827;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: #111827;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .brand-text {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-buttons .btn {
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .page-title {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 22px;
+            padding: 28px 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+        }
+
+        .page-title h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .page-title p {
+            margin: 8px 0 0;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .read-card {
+            background: white;
+            border-radius: 22px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+        }
+
+        .read-top {
+            padding: 30px 30px 20px;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .post-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 22px;
+            letter-spacing: -0.8px;
+            line-height: 1.35;
+            word-break: break-all;
+        }
+
+        .writer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .writer-info {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .writer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        .writer-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .writer-name {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .writer-sub {
+            display: flex;
+            gap: 14px;
+            color: #6b7280;
+            font-size: 13px;
+            flex-wrap: wrap;
+            font-weight: 600;
+        }
+
+        .post-side {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: #374151;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .post-side i {
+            margin-right: 6px;
+        }
+
+        .notice-box {
+            margin: 24px 30px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .notice-box i {
+            font-size: 22px;
+            color: #111827;
+        }
+
+        .notice-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .notice-text {
+            color: #374151;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .content-box {
+            padding: 0 30px 32px;
+            font-size: 17px;
+            line-height: 2;
+            min-height: 220px;
+            white-space: pre-line;
+            word-break: break-all;
+            text-align: left;
+        }
+
+        .file-box {
+            margin: 0 30px 26px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px solid #e5e7eb;
+            background: #fafafa;
+        }
+
+        .file-title {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #374151;
+        }
+
+        .file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: white;
+            border: 1px solid #d1d5db;
+            color: #111827;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .file-link:hover {
+            border-color: #111827;
+        }
+
+        .no-file {
+            color: #9ca3af;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .reaction-bar {
+            padding: 0 30px 28px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .reaction-left {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .reaction-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .reaction-btn.like i {
+            color: #ef4444;
+        }
+
+        .reaction-btn.bad i {
+            color: #3b82f6;
+        }
+
+        .reaction-btn.comment i {
+            color: #111827;
+        }
+
+        .bottom-actions {
+            padding: 0 30px 32px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bottom-actions .btn {
+            border-radius: 12px;
+            font-weight: 800;
+            min-width: 110px;
+        }
+
+        .comment-card {
+            margin-top: 22px;
+            background: white;
+            border-radius: 22px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+        }
+
+        .comment-header {
+            padding: 22px 30px;
+            border-bottom: 1px solid #eef2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comment-title {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .comment-count {
+            font-size: 15px;
+            font-weight: 700;
+            color: #6b7280;
+        }
+
+        .comment-write {
+            padding: 24px 30px;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 14px;
+        }
+
+        .comment-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .comment-input-area {
+            flex: 1;
+        }
+
+        .comment-input-area textarea {
+            width: 100%;
+            resize: none;
+            border: 1px solid #d1d5db;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 15px;
+            outline: none;
+            min-height: 100px;
+        }
+
+        .comment-input-area textarea:focus {
+            border-color: #111827;
+            box-shadow: 0 0 0 0.2rem rgba(17, 24, 39, 0.08);
+        }
+
+        .comment-submit {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .comment-submit .btn {
+            border-radius: 12px;
+            font-weight: 800;
+            min-width: 110px;
+        }
+
+        .comment-list {
+            padding: 8px 30px 28px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 14px;
+            padding: 22px 0;
+            border-bottom: 1px solid #eef2f7;
+            align-items: flex-start;
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .comment-left-area {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .comment-meta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .comment-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .comment-date {
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .comment-tools {
+            display: flex;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .comment-tools a {
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .comment-tools a:hover {
+            color: #111827;
+        }
+
+        .comment-content {
+            margin-top: 8px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            line-height: 1.8;
+            white-space: pre-line;
+            word-break: break-all;
+            text-align: left;
+            color: #111827;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .comment-actions a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .comment-edit-box {
+            margin-top: 14px;
+            margin-bottom: 14px;
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            display: none;
+        }
+
+        .comment-edit-box textarea {
+            width: 100%;
+            resize: none;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 80px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .comment-edit-box textarea:focus {
+            border-color: #111827;
+        }
+
+        .comment-edit-submit {
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .comment-edit-submit .btn {
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .reply-box {
+            margin-top: 16px;
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .reply-box textarea {
+            width: 100%;
+            resize: none;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 80px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .reply-box textarea:focus {
+            border-color: #111827;
+        }
+
+        .reply-submit {
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .reply-submit .btn {
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .reply-item {
+            margin-left: 52px;
+            padding-left: 20px;
+            border-left: 3px solid #e5e7eb;
+        }
+
+        .empty-comment {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .btn {
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .btn-dark {
+            background: #111827;
+            border-color: #111827;
+        }
+
+        @media(max-width:768px) {
+            .app {
+                padding: 18px 14px 40px;
+            }
+
+            .topbar {
+                height: auto;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                padding: 18px;
+            }
+
+            .top-buttons {
+                width: 100%;
+            }
+
+            .top-buttons .btn {
+                flex: 1;
+            }
+
+            .page-title {
+                padding: 24px;
+            }
+
+            .page-title h1 {
+                font-size: 26px;
+            }
+
+            .post-title {
+                font-size: 28px;
+            }
+
+            .writer-row {
+                flex-direction: column;
+            }
+
+            .read-top,
+            .comment-header,
+            .comment-write,
+            .comment-list {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .notice-box,
+            .file-box {
+                margin-left: 22px;
+                margin-right: 22px;
+            }
+
+            .content-box,
+            .reaction-bar,
+            .bottom-actions {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .comment-form {
+                flex-direction: column;
+            }
+
+            .comment-item {
+                gap: 10px;
+            }
+
+            .reply-item {
+                margin-left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <nav class="topbar">
+        <a href="/bbs/list" class="brand">
+            <div class="brand-logo">
+                <i class="bi bi-grid-1x2-fill"></i>
+            </div>
+
+            <div class="brand-text">
+                Boardly
+            </div>
+        </a>
+
+        <div class="top-buttons">
+            <a href="/bbs/list" class="btn btn-outline-dark">
+                <i class="bi bi-list-ul"></i>
+                목록
+            </a>
+
+            <a href="/bbs/form" class="btn btn-dark">
+                <i class="bi bi-pencil-square"></i>
+                글쓰기
+            </a>
+        </div>
+    </nav>
+
+    <%
+        var column = bbs.rows[0];
+
+        var hasFile = false;
+
+        if (column[7] != null && String(column[7]).trim() !== "") {
+            hasFile = true;
+        }
+
+        if (column[8] != null && String(column[8]).trim() !== "") {
+            hasFile = true;
+        }
+
+        var isPostOwner = false;
+
+        if (user && user.id == column[2]) {
+            isPostOwner = true;
+        }
+    %>
+
+    <section class="page-title">
+        <h1>글읽기</h1>
+        <p>게시글의 상세 내용과 댓글을 확인할 수 있습니다.</p>
+    </section>
+
+    <section class="read-card">
+
+        <div class="read-top">
+
+            <div class="post-title">
+                <%=column[1]%>
+            </div>
+
+            <div class="writer-row">
+
+                <div class="writer-info">
+
+                    <div class="writer-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="writer-meta">
+
+                        <div class="writer-name">
+                            <%=column[2]%>
+                        </div>
+
+                        <div class="writer-sub">
+                            <span><%=column[4]%></span>
+                            <span>조회 <%=column[6] == null ? 0 : column[6]%></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="post-side">
+                    <div>
+                        <i class="bi bi-chat"></i>
+                        댓글 <%=wbbs.rows.length%>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="notice-box">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            <div>
+                <div class="notice-title">
+                    게시판 안내를 확인해 주세요!
+                </div>
+
+                <div class="notice-text">
+                    욕설 및 비방 댓글은 삭제될 수 있습니다.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="content-box"><%=column[3]%></div>
+
+        <div class="file-box">
+
+            <div class="file-title">
+                첨부파일
+            </div>
+
+            <% if(hasFile) { %>
+
+                <a href="/uploads/<%=column[7]%>" download class="file-link">
+                    <i class="bi bi-paperclip"></i>
+                    <%=column[8]%>
+                </a>
+
+            <% } else { %>
+
+                <div class="no-file">
+                    첨부파일이 없습니다.
+                </div>
+
+            <% } %>
+
+        </div>
+
+        <div class="reaction-bar">
+
+            <div class="reaction-left">
+
+                <a href="/bbs/good?brdno=<%=column[0]%>" class="reaction-btn like">
+                    <i class="bi bi-heart"></i>
+                    좋아요 <%=column[9] == null ? 0 : column[9]%>
+                </a>
+
+                <a href="/bbs/bad?brdno=<%=column[0]%>" class="reaction-btn bad">
+                    <i class="bi bi-hand-thumbs-down"></i>
+                    싫어요 <%=column[10] == null ? 0 : column[10]%>
+                </a>
+
+                <div class="reaction-btn comment">
+                    <i class="bi bi-chat-dots"></i>
+                    댓글 <%=wbbs.rows.length%>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bottom-actions">
+
+            <% if (isPostOwner) { %>
+                <a href="/bbs/update?brdno=<%=column[0]%>" class="btn btn-dark">
+                    <i class="bi bi-pencil-square"></i>
+                    수정
+                </a>
+
+                <a href="/bbs/delete?brdno=<%=column[0]%>"
+                   onclick="return confirm('삭제하시겠습니까?');"
+                   class="btn btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                    삭제
+                </a>
+            <% } %>
+
+            <a href="/bbs/list" class="btn btn-outline-dark">
+                <i class="bi bi-list-ul"></i>
+                목록
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="comment-card">
+
+        <div class="comment-header">
+
+            <div class="comment-title">
+                댓글
+            </div>
+
+            <div class="comment-count">
+                <%=wbbs.rows.length%>개
+            </div>
+
+        </div>
+
+        <div class="comment-write">
+
+            <form action="/bbs/comment/save" method="post">
+
+                <input type="hidden" name="brdno" value="<%=column[0]%>">
+                <input type="hidden" name="parent_no" value="0">
+
+                <div class="comment-form">
+
+                    <div class="comment-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="comment-input-area">
+
+                        <textarea name="content" placeholder="댓글을 입력해보세요"></textarea>
+
+                        <div class="comment-submit">
+                            <button type="submit" class="btn btn-dark">
+                                댓글 등록
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="comment-list">
+
+            <%
+                if(wbbs.rows.length < 1){
+            %>
+
+                <div class="empty-comment">
+                    아직 등록된 댓글이 없습니다.
+                </div>
+
+            <%
+                }
+
+                for(var i=0;i<wbbs.rows.length;i++){
+
+                    var wcolumn = wbbs.rows[i];
+
+                    var isCommentOwner = false;
+
+                    if (user && user.id == wcolumn[3]) {
+                        isCommentOwner = true;
+                    }
+            %>
+
+            <div class="comment-item <% if(wcolumn[2] != 0){ %>reply-item<% } %>">
+
+                <div class="comment-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="comment-main">
+
+                    <div class="comment-top">
+
+                        <div class="comment-left-area">
+
+                            <div class="comment-meta">
+
+                                <div class="comment-name">
+                                    <%=wcolumn[3]%>
+                                </div>
+
+                                <div class="comment-date">
+                                    <%=wcolumn[5]%>
+                                </div>
+
+                            </div>
+
+                            <div class="comment-content"><%=wcolumn[4]%></div>
+
+                            <% if (isCommentOwner) { %>
+                                <div class="comment-edit-box" id="editBox_<%=wcolumn[0]%>">
+                                    <form action="/bbs/comment/update" method="post">
+                                        <input type="hidden" name="brdno" value="<%=column[0]%>">
+                                        <input type="hidden" name="comment_no" value="<%=wcolumn[0]%>">
+
+                                        <textarea name="content"><%=wcolumn[4]%></textarea>
+
+                                        <div class="comment-edit-submit">
+                                            <button type="submit" class="btn btn-dark btn-sm">
+                                                수정 저장
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            <% } %>
+
+                        </div>
+
+                        <div class="comment-tools">
+
+                            <% if (isCommentOwner) { %>
+                                <a href="javascript:void(0);" onclick="toggleEditBox('<%=wcolumn[0]%>')">
+                                    수정
+                                </a>
+
+                                <a href="/bbs/comment/delete?brdno=<%=column[0]%>&comment_no=<%=wcolumn[0]%>"
+                                   onclick="return confirm('댓글을 삭제하시겠습니까?');">
+                                    삭제
+                                </a>
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                    <div class="comment-actions">
+
+                        <a href="/bbs/comment/good?brdno=<%=column[0]%>&comment_no=<%=wcolumn[0]%>">
+                            <i class="bi bi-heart"></i>
+                            좋아요 <%=wcolumn[8] == null ? 0 : wcolumn[8]%>
+                        </a>
+
+                        <a href="/bbs/comment/bad?brdno=<%=column[0]%>&comment_no=<%=wcolumn[0]%>">
+                            <i class="bi bi-hand-thumbs-down"></i>
+                            싫어요 <%=wcolumn[9] == null ? 0 : wcolumn[9]%>
+                        </a>
+
+                    </div>
+
+                    <div class="reply-box">
+
+                        <form action="/bbs/comment/save" method="post">
+
+                            <input type="hidden" name="brdno" value="<%=column[0]%>">
+                            <input type="hidden" name="parent_no" value="<%=wcolumn[0]%>">
+
+                            <textarea name="content" placeholder="답글을 입력하세요"></textarea>
+
+                            <div class="reply-submit">
+                                <button type="submit" class="btn btn-outline-dark">
+                                    답글 등록
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <%
+                }
+            %>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    function toggleEditBox(commentNo) {
+        var editBox = document.getElementById("editBox_" + commentNo);
+
+        if (!editBox) {
+            return;
+        }
+
+        if (editBox.style.display === "block") {
+            editBox.style.display = "none";
+        } else {
+            editBox.style.display = "block";
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
